@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2><i class="bi bi-graph-up text-primary me-2"></i>Centro de Reportes</h2>
+<div class="row g-4 mt-3">
+<div class="col-md-6"><div class="card shadow-sm"><div class="card-body">
+<h5><i class="bi bi-file-earmark-excel text-success me-2"></i>Exportar Interesados (Excel)</h5>
+<p>Descarga el listado completo en formato XLSX</p>
+<a href="{% url 'admision:exportar_personas_excel' %}" class="btn btn-success">Descargar Excel</a></div></div></div>
+<div class="col-md-6"><div class="card shadow-sm"><div class="card-body">
+<h5><i class="bi bi-file-earmark-excel text-success me-2"></i>Exportar Postulaciones (Excel)</h5>
+<p>Todas las postulaciones con puntajes</p>
+<a href="{% url 'admision:exportar_postulaciones_excel' %}" class="btn btn-success">Descargar Excel</a></div></div></div>
+<div class="col-md-6"><div class="card shadow-sm"><div class="card-body">
+<h5><i class="bi bi-file-earmark-pdf text-danger me-2"></i>Reporte de Postulaciones (PDF)</h5>
+<a href="{% url 'admision:generar_reporte_pdf' 'postulaciones' %}" class="btn btn-danger">Generar PDF</a></div></div></div>
+<div class="col-md-6"><div class="card shadow-sm"><div class="card-body">
+<h5><i class="bi bi-file-earmark-pdf text-danger me-2"></i>Reporte de Evaluaciones (PDF)</h5>
+<a href="{% url 'admision:generar_reporte_pdf' 'evaluaciones' %}" class="btn btn-danger">Generar PDF</a></div></div></div>
+</div>
+{% endblock %}

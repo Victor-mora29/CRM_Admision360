@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}Mis Notificaciones | CRM Admisión 360{% endblock %}
+
+{% block content %}
+<!-- Input oculto para que JavaScript lea el token CSRF sin errores de linter -->
+<input type="hidden" id="csrf-token" value="{{ csrf_token }}">
+
+<div class="d-flex justify-content-between mb-3">
+    <h2><i class="bi bi-bell text-primary me-2"></i>Mis Notificaciones</h2>
+    <!-- Agregamos un ID al botón para escuchar el evento desde JS -->
+    <button id="btn-marcar-todas" class="btn btn-secondary">Marcar todas leídas</button>
+</div>
+
+<div class="card shadow-sm">
+    <div class="list-group list-group-flush">
+        {% for n in notificaciones %}
+        <div class="list-group-item {% if not n.leida %}list-group-item-warning{% endif %}">
+            <div class="d-flex justify-content-between">
+                <h6>{{ n.titulo }}</h6>
+                <small class="text-muted">{{ n.creado_en|timesince }} atrás</small>
+            </div>
+            <p class="mb-1">{{ n.mensaje }}</p>
+            {% if not n.leida %}
+            <!-- Usamos data-pk en lugar de pasar el ID en el onclick -->
+            <button class="btn btn-sm btn-outline-success btn-marcar-leida" data-pk="{{ n.pk }}">
+                Marcar leída
+            </button>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p class="p-4 text-center">Sin notificaciones</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Leemos el token CSRF desde el input oculto
+        const csrfToken = document.getElementById('csrf-token').value;
+
+        // 1. Lógica para marcar una notificación individual
+        const botonesLeida = document.querySelectorAll('.btn-marcar-leida');
+        
+        botonesLeida.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const pk = this.getAttribute('data-pk');
+                const url = '/notificaciones/' + pk + '/leida/';
+
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken
+                    }
+                })
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    if (data.success) {
+                        location.reload();
+                    }
+                })
+                .catch(function(error) {
+                    console.error('Error:', error);
+                });
+            });
+        });
+
+        // 2. Lógica para marcar todas las notificaciones
+        const btnTodas = document.getElementById('btn-marcar-todas');
+        if (btnTodas) {
+            btnTodas.addEventListener('click', function() {
+                const url = '/notificaciones/leer-todas/';
+
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRFToken': csrfToken
+                    }
+                })
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    if (data.success) {
+                        location.reload();
+                    }
+                })
+                .catch(function(error) {
+                    console.error('Error:', error);
+                });
+            });
+        }
+    });
+</script>
+{% endblock %}

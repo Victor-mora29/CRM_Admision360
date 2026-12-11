@@ -1,0 +1,17 @@
+<nav class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse shadow-sm">
+    <div class="position-sticky pt-3">
+        <ul class="nav flex-column">
+            <li class="nav-item"><a class="nav-link active" href="{% url 'admision:dashboard' %}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:persona_list' %}"><i class="bi bi-people"></i> Interesados</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:postulacion_list' %}"><i class="bi bi-file-earmark-text"></i> Postulaciones</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:kanban' %}"><i class="bi bi-kanban"></i> Kanban</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:documento_list' %}"><i class="bi bi-folder"></i> Documentos</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:evaluacion_list' %}"><i class="bi bi-pencil-square"></i> Evaluaciones</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:resultado_list' %}"><i class="bi bi-trophy"></i> Resultados</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:comunicacion_list' %}"><i class="bi bi-chat-dots"></i> Comunicaciones</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:actividad_list' %}"><i class="bi bi-calendar-check"></i> Actividades</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:campana_list' %}"><i class="bi bi-megaphone"></i> Campañas</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'admision:auditoria_list' %}"><i class="bi bi-shield-check"></i> Auditoría</a></li>
+        </ul>
+    </div>
+</nav>

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8"><div class="card shadow-sm">
+<div class="card-header bg-primary text-white"><h4>{% if form.instance.pk %}Editar{% else %}Nuevo{% endif %} Programa</h4></div>
+<div class="card-body"><form method="post">{% csrf_token %}
+<div class="row g-3">{% for field in form %}<div class="col-md-6"><label>{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="text-danger small">{{ field.errors.0 }}</div>{% endif %}</div>{% endfor %}</div>
+<button class="btn btn-success mt-3">Guardar</button><a href="{% url 'admision:programa_list' %}" class="btn btn-secondary mt-3">Cancelar</a>
+</form></div></div></div></div>
+{% endblock %}

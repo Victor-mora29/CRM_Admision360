@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | CRM Admisión 360{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-primary mb-1"><i class="bi bi-speedometer2 me-2"></i>Panel de Control</h2>
+        <p class="text-muted mb-0">Resumen ejecutivo del proceso de admisión</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 border-start border-primary border-4">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small">Total Interesados</h6>
+                <h2 class="fw-bold mb-0">{{ total_interesados }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 border-start border-warning border-4">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small">Postulantes Activos</h6>
+                <h2 class="fw-bold mb-0">{{ total_postulantes }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 border-start border-success border-4">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small">Matriculados</h6>
+                <h2 class="fw-bold mb-0 text-success">{{ total_matriculados }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 border-start border-info border-4">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase small">Tasa de Conversión</h6>
+                <h2 class="fw-bold mb-0 text-info">{{ tasa_conversion|floatformat:1 }}%</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-bold"><i class="bi bi-bar-chart me-2"></i>Postulaciones por Mes</div>
+            <div class="card-body"><canvas id="chartMes" height="100"></canvas></div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white fw-bold"><i class="bi bi-pie-chart me-2"></i>Interesados por Canal</div>
+            <div class="card-body"><canvas id="chartCanal"></canvas></div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-white fw-bold d-flex justify-content-between">
+        <span><i class="bi bi-clock-history me-2"></i>Últimas Postulaciones</span>
+        <a href="{% url 'admision:postulacion_list' %}" class="btn btn-sm btn-outline-primary">Ver todas</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr><th>Código</th><th>Postulante</th><th>Programa</th><th>Estado</th><th>Fecha</th></tr>
+            </thead>
+            <tbody>
+                {% for p in ultimas_postulaciones %}
+                <tr>
+                    <td><a href="{% url 'admision:postulacion_detail' p.pk %}">{{ p.codigo_postulacion }}</a></td>
+                    <td>{{ p.persona.nombre_completo }}</td>
+                    <td>{{ p.programa.nombre }}</td>
+                    <!-- CAMBIO CLAVE: Usamos .color_estado en lugar del filtro -->
+                    <td><span class="badge bg-{{ p.color_estado }}">{{ p.get_estado_display }}</span></td>
+                    <td>{{ p.fecha_postulacion|date:"d/m/Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="5" class="text-center py-4">No hay postulaciones recientes.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    fetch("{% url 'admision:api_postulaciones_mes' %}").then(res => res.json()).then(data => {
+        new Chart(document.getElementById('chartMes').getContext('2d'), {
+            type: 'line', data: { labels: data.map(i => i.mes), datasets: [{ label: 'Postulaciones', data: data.map(i => i.total), borderColor: '#0d6efd', tension: 0.1 }] }
+        });
+    });
+    fetch("{% url 'admision:api_interesados_canal' %}").then(res => res.json()).then(data => {
+        new Chart(document.getElementById('chartCanal').getContext('2d'), {
+            type: 'doughnut', data: { labels: data.map(i => i.canal), datasets: [{ data: data.map(i => i.total), backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545', '#6f42c1'] }] }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Resultados de Admisión | CRM Admisión 360{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-primary mb-1"><i class="bi bi-trophy me-2"></i>Resultados de Admisión</h2>
+        <p class="text-muted mb-0">Publicación de resultados del proceso de admisión</p>
+    </div>
+    <a href="{% url 'admision:resultado_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Publicar Resultado
+    </a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Postulación</th>
+                    <th>Postulante</th>
+                    <th>Resultado</th>
+                    <th>Puntaje</th>
+                    <th>Ranking</th>
+                    <th>Fecha</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in resultados %}
+                <tr>
+                    <td><a href="{% url 'admision:postulacion_detail' r.postulacion.pk %}">{{ r.postulacion.codigo_postulacion }}</a></td>
+                    <td>{{ r.postulacion.persona.nombre_completo }}</td>
+                    <!-- ✅ CORREGIDO: Usamos .color_estado en lugar del filtro -->
+                    <td><span class="badge bg-{{ r.color_estado }}">{{ r.get_resultado_display }}</span></td>
+                    <td><strong>{{ r.puntaje_final }}</strong></td>
+                    <td>{{ r.puesto_ranking|default:"-" }}</td>
+                    <td>{{ r.fecha_publicacion|date:"d/m/Y" }}</td>
+                    <td>
+                        <a href="{% url 'admision:postulacion_detail' r.postulacion.pk %}" class="btn btn-sm btn-outline-primary">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="text-center py-4">Sin resultados publicados</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    {% if is_paginated %}
+    <div class="card-footer">
+        <nav>
+            <ul class="pagination mb-0 justify-content-center">
+                {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a></li>
+                {% endif %}
+                {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+                {% endfor %}
+                {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

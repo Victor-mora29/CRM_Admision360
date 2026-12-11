@@ -1,0 +1,143 @@
+{% load admision_tags %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="{% url 'admision:dashboard' %}">
+            <i class="bi bi-mortarboard-fill me-2"></i>Admisión 360
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                
+                <!-- Dashboard -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'admision:dashboard' %}">
+                        <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                    </a>
+                </li>
+
+                <!-- Gestión Académica (Dropdown) -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-book me-1"></i>Gestión Académica
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'admision:programa_list' %}">
+                            <i class="bi bi-journal-bookmark me-2"></i>Programas
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admision:convocatoria_list' %}">
+                            <i class="bi bi-calendar-event me-2"></i>Convocatorias
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'admision:postulacion_list' %}">
+                            <i class="bi bi-file-earmark-text me-2"></i>Postulaciones
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admision:documento_list' %}">
+                            <i class="bi bi-folder me-2"></i>Documentos
+                        </a></li>
+                    </ul>
+                </li>
+
+                <!-- Interesados y Seguimiento (Dropdown) -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-people me-1"></i>Interesados
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'admision:persona_list' %}">
+                            <i class="bi bi-person-lines-fill me-2"></i>Lista de Interesados
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admision:comunicacion_list' %}">
+                            <i class="bi bi-chat-dots me-2"></i>Comunicaciones
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admision:actividad_list' %}">
+                            <i class="bi bi-calendar-check me-2"></i>Actividades
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admision:campana_list' %}">
+                            <i class="bi bi-megaphone me-2"></i>Campañas
+                        </a></li>
+                    </ul>
+                </li>
+
+                <!-- Evaluación (Dropdown) -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-pencil-square me-1"></i>Evaluación
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'admision:evaluacion_list' %}">
+                            <i class="bi bi-clipboard-data me-2"></i>Evaluaciones
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admision:resultado_list' %}">
+                            <i class="bi bi-trophy me-2"></i>Resultados
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="{% url 'admision:kanban' %}">
+                            <i class="bi bi-kanban me-2"></i>Tablero Kanban
+                        </a></li>
+                    </ul>
+                </li>
+
+                <!-- Reportes -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'admision:reporte_dashboard' %}">
+                        <i class="bi bi-graph-up me-1"></i>Reportes
+                    </a>
+                </li>
+
+                <!-- Administración (Dropdown - Solo para admin) -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-gear me-1"></i>Administración
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'admision:usuario_list' %}">
+                            <i class="bi bi-person-gear me-2"></i>Usuarios
+                        </a></li>
+                        <li><a class="dropdown-item" href="{% url 'admision:auditoria_list' %}">
+                            <i class="bi bi-shield-check me-2"></i>Auditoría
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="/admin/" target="_blank">
+                            <i class="bi bi-tools me-2"></i>Panel Django Admin
+                        </a></li>
+                    </ul>
+                </li>
+
+            </ul>
+
+            <!-- Usuario y Notificaciones -->
+            <div class="d-flex align-items-center text-white">
+                {% if user.is_authenticated %}
+                    <!-- Notificaciones -->
+                    <a href="{% url 'admision:notificacion_list' %}" class="btn btn-outline-light btn-sm me-2 position-relative">
+                        <i class="bi bi-bell"></i>
+                        {% if notificaciones_no_leidas > 0 %}
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {{ notificaciones_no_leidas }}
+                            </span>
+                        {% endif %}
+                    </a>
+                    
+                    <!-- Perfil -->
+                    <a href="{% url 'admision:perfil' %}" class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-person-circle me-1"></i>{{ user.username }}
+                    </a>
+                    
+                    <!-- Salir -->
+                    <form action="{% url 'logout' %}" method="post" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-light btn-sm">
+                            <i class="bi bi-box-arrow-right me-1"></i>Salir
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-light btn-sm">
+                        <i class="bi bi-box-arrow-in-right me-1"></i>Iniciar Sesión
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>

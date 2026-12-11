@@ -1,0 +1,64 @@
+# ============================================================
+# CRM Admisión 360 - Dependencias del Proyecto
+# IES Público Chancay - Desarrollo de Sistemas de Información
+# ============================================================
+
+# Framework Web Principal
+Django==6.1.4
+
+# API REST
+djangorestframework==3.14.0
+
+# Filtros Avanzados
+django-filter==23.5
+
+# Formularios con Bootstrap 5
+django-crispy-forms==2.1
+crispy-bootstrap5==2024.2
+
+# Extensiones de Django
+django-extensions==3.2.3
+
+# Generación de Reportes PDF
+reportlab==4.0.7
+
+# Generación de Reportes Excel
+openpyxl==3.1.2
+
+# Generación de Datos de Prueba
+Faker==20.1.0
+
+# Procesamiento de Imágenes
+Pillow==10.1.0
+
+# Generación de Documentos Word
+python-docx==1.1.0
+
+# Generación de Diagramas
+matplotlib==3.8.2
+
+# Dependencias de Django (automáticas pero explícitas)
+asgiref==3.7.2
+sqlparse==0.4.4
+tzdata==2023.3
+
+# Dependencias de DRF
+pytz==2023.3.post1
+
+# Dependencias de matplotlib
+numpy==1.26.2
+packaging==23.2
+pyparsing==3.1.1
+python-dateutil==2.8.2
+kiwisolver==1.4.5
+cycler==0.12.1
+fonttools==4.46.0
+
+# Dependencias de Pillow
+olefile==0.47
+
+# Dependencias de python-docx
+lxml==4.9.3
+
+# Dependencias de Faker
+six==1.16.0

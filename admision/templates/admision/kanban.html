@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Tablero Kanban | CRM Admisión 360{% endblock %}
+
+{% block content %}
+<!-- Input oculto para que JavaScript lea el token CSRF sin errores de linter -->
+<input type="hidden" id="csrf-token" value="{{ csrf_token }}">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-primary mb-1"><i class="bi bi-kanban me-2"></i>Tablero Kanban</h2>
+        <p class="text-muted mb-0">Gestión visual de etapas de postulaciones (RF-AD10)</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    {% for columna in columnas %}
+    <div class="col-md-3 col-lg-2">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-dark text-white fw-bold d-flex justify-content-between align-items-center">
+                <small>{{ columna.label }}</small>
+                <span class="badge bg-light text-dark">{{ columna.count }}</span>
+            </div>
+            <div class="card-body p-2" style="min-height: 400px; background: #f8f9fa; max-height: 600px; overflow-y: auto;">
+                {% for p in columna.postulaciones %}
+                <div class="card mb-2 p-2 border-start border-4 border-primary" style="cursor: move;">
+                    <strong class="small">{{ p.codigo_postulacion }}</strong><br>
+                    <small class="text-muted">{{ p.persona.nombre_completo|truncatechars:25 }}</small>
+                    <div class="mt-2">
+                        <!-- ✅ CORREGIDO: Usamos columna.estado directamente, no iteramos columnas como tupla -->
+                        <select class="form-select form-select-sm kanban-select" data-pk="{{ p.pk }}">
+                            <option value="">Mover a...</option>
+                            {% for otra_columna in columnas %}
+                                {% if otra_columna.estado != columna.estado %}
+                                <option value="{{ otra_columna.estado }}">{{ otra_columna.label }}</option>
+                                {% endif %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="text-center text-muted small py-3">Sin postulaciones</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const csrfToken = document.getElementById('csrf-token').value;
+        const selects = document.querySelectorAll('.kanban-select');
+        
+        selects.forEach(select => {
+            select.addEventListener('change', function() {
+                const pk = this.getAttribute('data-pk');
+                const nuevoEstado = this.value;
+                
+                if (!nuevoEstado) return;
+
+                const url = '/kanban/mover/' + pk + '/';
+                const body = 'estado=' + encodeURIComponent(nuevoEstado);
+
+                fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'X-CSRFToken': csrfToken
+                    },
+                    body: body
+                })
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    if (data.success) {
+                        location.reload();
+                    } else {
+                        alert('Error al mover la postulación');
+                    }
+                })
+                .catch(function(error) {
+                    console.error('Error:', error);
+                    alert('Error de conexión');
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

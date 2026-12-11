@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Interesados | CRM Admisión 360{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-primary mb-1"><i class="bi bi-people me-2"></i>Interesados / Postulantes</h2>
+        <p class="text-muted mb-0">Gestión de personas</p>
+    </div>
+    <a href="{% url 'admision:persona_create' %}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Nuevo</a>
+</div>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">{{ filter_form.estado }}</div>
+            <div class="col-md-3">{{ filter_form.canal }}</div>
+            <div class="col-md-3">{{ filter_form.programa_interes }}</div>
+            <div class="col-md-3">{{ filter_form.busqueda }}</div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">Filtrar</button>
+                <a href="{% url 'admision:persona_list' %}" class="btn btn-secondary">Limpiar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-dark">
+                <tr><th>DNI</th><th>Nombres</th><th>Apellido Paterno</th><th>Correo</th><th>Canal</th><th>Programa</th><th>Estado</th><th>Acciones</th></tr>
+            </thead>
+            <tbody>
+                {% for persona in personas %}
+                <tr>
+                    <td>{{ persona.numero_documento }}</td>
+                    <td><a href="{% url 'admision:persona_detail' persona.pk %}">{{ persona.nombres }}</a></td>
+                    <td>{{ persona.apellido_paterno }}</td>
+                    <td>{{ persona.correo }}</td>
+                    <td><span class="badge bg-info">{{ persona.get_canal_display }}</span></td>
+                    <td>{{ persona.programa_interes.nombre|default:"-" }}</td>
+                    <!-- CAMBIO CLAVE: Usamos .color_estado -->
+                    <td><span class="badge bg-{{ persona.color_estado }}">{{ persona.get_estado_display }}</span></td>
+                    <td>
+                        <a href="{% url 'admision:persona_detail' persona.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                        <a href="{% url 'admision:persona_update' persona.pk %}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                        <a href="{% url 'admision:persona_delete' persona.pk %}" class="btn btn-sm btn-outline-danger">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="text-center py-4">No hay interesados registrados.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if is_paginated %}
+    <div class="card-footer">
+        <nav><ul class="pagination mb-0 justify-content-center">
+            {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a></li>{% endif %}
+            {% for num in page_obj.paginator.page_range %}<li class="page-item {% if page_obj.number == num %}active{% endif %}"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>{% endfor %}
+            {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Siguiente</a></li>{% endif %}
+        </ul></nav>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

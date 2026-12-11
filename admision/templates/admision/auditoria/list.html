@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2><i class="bi bi-shield-check text-primary me-2"></i>Auditoría del Sistema</h2>
+<div class="card shadow-sm mb-3"><div class="card-body"><form method="get" class="row g-2">
+<div class="col-md-3"><input name="tipo" class="form-control" placeholder="Tipo (LOGIN, CREACION...)"></div>
+<div class="col-md-3"><input type="date" name="fecha_desde" class="form-control"></div>
+<div class="col-md-2"><button class="btn btn-primary w-100">Filtrar</button></div></form></div></div>
+<div class="card shadow-sm"><table class="table table-hover mb-0">
+<thead class="table-dark"><tr><th>Fecha</th><th>Usuario</th><th>Tipo</th><th>Modelo</th><th>Descripción</th><th>IP</th></tr></thead>
+<tbody>{% for a in auditorias %}<tr><td>{{ a.creado_en|date:"d/m/Y H:i:s" }}</td><td>{{ a.usuario.username|default:"Anónimo" }}</td>
+<td><span class="badge bg-info">{{ a.get_tipo_display }}</span></td><td>{{ a.modelo }}</td>
+<td>{{ a.descripcion|truncatechars:60 }}</td><td>{{ a.ip_address|default:"-" }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

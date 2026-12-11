@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h2><i class="bi bi-pencil-square text-primary me-2"></i>Evaluaciones</h2>
+<a href="{% url 'admision:evaluacion_create' %}" class="btn btn-primary">+ Nueva</a></div>
+<div class="card shadow-sm"><table class="table table-hover mb-0">
+<thead class="table-dark"><tr><th>Postulación</th><th>Tipo</th><th>Puntaje</th><th>Evaluador</th><th>Fecha</th></tr></thead>
+<tbody>{% for e in evaluaciones %}<tr><td>{{ e.postulacion.codigo_postulacion }}</td><td>{{ e.get_tipo_evaluacion_display }}</td>
+<td><strong>{{ e.puntaje_obtenido }}</strong>/{{ e.puntaje_maximo }}</td><td>{{ e.usuario.username }}</td><td>{{ e.fecha_evaluacion|date:"d/m/Y" }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

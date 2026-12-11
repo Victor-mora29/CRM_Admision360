@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mb-4"><div class="card-header bg-primary text-white"><h3>{{ convocatoria.nombre }}</h3></div>
+<div class="card-body"><p>{{ convocatoria.descripcion }}</p>
+<div class="row"><div class="col-md-4"><strong>Examen:</strong> {{ convocatoria.fecha_examen|date:"d/m/Y" }}</div>
+<div class="col-md-4"><strong>Entrevista:</strong> {{ convocatoria.fecha_entrevista|date:"d/m/Y" }}</div>
+<div class="col-md-4"><strong>Postulantes:</strong> {{ total_postulantes }}</div></div></div></div>
+<div class="card shadow-sm"><div class="card-header"><h5>Vacantes</h5></div>
+<table class="table mb-0"><thead><tr><th>Programa</th><th>Total</th><th>Ocupadas</th><th>Disponibles</th></tr></thead>
+<tbody>{% for v in vacantes %}<tr><td>{{ v.programa.nombre }}</td><td>{{ v.cantidad_vacantes }}</td><td>{{ v.vacantes_ocupadas }}</td><td class="text-success fw-bold">{{ v.vacantes_disponibles }}</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3">
+    <h2><i class="bi bi-book text-primary me-2"></i>Programas de Estudio</h2>
+    <a href="{% url 'admision:programa_create' %}" class="btn btn-primary">+ Nuevo</a>
+</div>
+<div class="row g-3">{% for prog in programas %}
+<div class="col-md-4"><div class="card shadow-sm h-100"><div class="card-body">
+    <h5 class="card-title">{{ prog.nombre }}</h5>
+    <p class="text-muted small">{{ prog.codigo }} | {{ prog.duracion }}</p>
+    <span class="badge bg-info">{{ prog.get_modalidad_display }}</span>
+    <span class="badge bg-success">{{ prog.vacantes_totales }} vacantes</span>
+    <div class="mt-3"><a href="{% url 'admision:programa_detail' prog.pk %}" class="btn btn-sm btn-outline-primary">Ver</a>
+    <a href="{% url 'admision:programa_update' prog.pk %}" class="btn btn-sm btn-outline-warning">Editar</a>
+    <a href="{% url 'admision:programa_delete' prog.pk %}" class="btn btn-sm btn-outline-danger">
+    <i class="bi bi-trash"></i>
+    </a>
+    </div>
+</div></div></div>
+{% empty %}<p class="text-center">No hay programas.</p>{% endfor %}</div>
+{% endblock %}

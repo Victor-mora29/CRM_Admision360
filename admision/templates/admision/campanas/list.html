@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}Campañas de Captación | CRM Admisión 360{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-primary mb-1"><i class="bi bi-megaphone me-2"></i>Campañas de Captación</h2>
+        <p class="text-muted mb-0">Gestión de campañas de marketing y captación de interesados (RF-AD20)</p>
+    </div>
+    <a href="{% url 'admision:campana_create' %}" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Nueva Campaña
+    </a>
+</div>
+
+<div class="row g-4">
+    {% for c in campanas %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="card-title mb-0">{{ c.nombre }}</h5>
+                    <span class="badge bg-{% if c.estado == 'ACTIVA' %}success{% elif c.estado == 'PAUSADA' %}warning{% elif c.estado == 'FINALIZADA' %}secondary{% else %}info{% endif %}">
+                        {{ c.get_estado_display }}
+                    </span>
+                </div>
+                <p class="text-muted small mb-3">{{ c.descripcion|truncatechars:80|default:"Sin descripción" }}</p>
+                
+                <div class="mb-3">
+                    <span class="badge bg-info"><i class="bi bi-broadcast me-1"></i>{{ c.get_canal_principal_display }}</span>
+                    <span class="badge bg-success"><i class="bi bi-cash-stack me-1"></i>S/ {{ c.presupuesto|floatformat:2 }}</span>
+                </div>
+                
+                <div class="mb-3 small">
+                    <div><i class="bi bi-calendar-event me-1"></i><strong>Inicio:</strong> {{ c.fecha_inicio|date:"d/m/Y" }}</div>
+                    <div><i class="bi bi-calendar-check me-1"></i><strong>Fin:</strong> {{ c.fecha_fin|date:"d/m/Y" }}</div>
+                </div>
+                
+                <div class="border-top pt-3 mb-3">
+                    <div class="row text-center">
+                        <div class="col-6">
+                            <small class="text-muted d-block">Interesados</small>
+                            <strong class="fs-5">{{ c.total_interesados }}</strong>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">Conversión</small>
+                            <strong class="fs-5 text-success">{{ c.tasa_conversion|floatformat:1 }}%</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ✅ BOTONES DE ACCIÓN AGREGADOS -->
+                <div class="d-flex gap-2">
+                    <a href="{% url 'admision:campana_update' c.pk %}" class="btn btn-sm btn-outline-warning flex-grow-1">
+                        <i class="bi bi-pencil me-1"></i>Editar
+                    </a>
+                    <a href="#" class="btn btn-sm btn-outline-info flex-grow-1">
+                        <i class="bi bi-eye me-1"></i>Ver
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle me-2"></i>No hay campañas registradas. Haz clic en "Nueva Campaña" para crear la primera.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

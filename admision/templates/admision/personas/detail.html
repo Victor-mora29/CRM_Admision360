@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %}{{ persona.nombre_completo }} | CRM Admisión 360{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <!-- Datos de la Persona -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="bi bi-person-circle me-2"></i>{{ persona.nombre_completo }}</h4>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6"><strong>DNI:</strong> {{ persona.numero_documento }}</div>
+                    <div class="col-md-6"><strong>Edad:</strong> {{ persona.edad }} años</div>
+                    <div class="col-md-6"><strong>Correo:</strong> {{ persona.correo }}</div>
+                    <div class="col-md-6"><strong>Teléfono:</strong> {{ persona.telefono }}</div>
+                    <div class="col-md-6"><strong>Sexo:</strong> {{ persona.get_sexo_display }}</div>
+                    <div class="col-md-6"><strong>Canal:</strong> {{ persona.get_canal_display }}</div>
+                    <div class="col-md-6">
+                        <strong>Estado:</strong>
+                        <!-- ✅ CORREGIDO: Usamos .color_estado en lugar del filtro -->
+                        <span class="badge bg-{{ persona.color_estado }}">{{ persona.get_estado_display }}</span>
+                    </div>
+                    <div class="col-md-6"><strong>Programa:</strong> {{ persona.programa_interes.nombre|default:"-" }}</div>
+                    <div class="col-12"><strong>Dirección:</strong> {{ persona.direccion|default:"-" }}</div>
+                    <div class="col-12"><strong>Observaciones:</strong> {{ persona.observaciones|default:"Sin observaciones" }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Postulaciones -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0"><i class="bi bi-file-earmark-text me-2"></i>Postulaciones</h5>
+            </div>
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr><th>Código</th><th>Programa</th><th>Estado</th><th>Fecha</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for p in postulaciones %}
+                        <tr>
+                            <td><a href="{% url 'admision:postulacion_detail' p.pk %}">{{ p.codigo_postulacion }}</a></td>
+                            <td>{{ p.vacante.programa.nombre }}</td>
+                            <td><span class="badge bg-{{ p.color_estado }}">{{ p.get_estado_display }}</span></td>
+                            <td>{{ p.fecha_postulacion|date:"d/m/Y" }}</td>
+                            <td><a href="{% url 'admision:postulacion_detail' p.pk %}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a></td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="5" class="text-center">Sin postulaciones</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Comunicaciones -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-chat-dots me-2"></i>Comunicaciones Recientes</h5>
+            </div>
+            <div class="card-body">
+                {% for c in comunicaciones %}
+                <div class="border-bottom pb-2 mb-2">
+                    <strong>{{ c.get_tipo_display }}</strong> - {{ c.asunto }}<br>
+                    <small class="text-muted">{{ c.fecha|date:"d/m/Y H:i" }}</small>
+                    <p class="mb-0 small">{{ c.descripcion|truncatechars:100 }}</p>
+                </div>
+                {% empty %}
+                <p class="text-muted small">Sin comunicaciones registradas</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Actividades -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0"><i class="bi bi-calendar-check me-2"></i>Actividades</h5>
+            </div>
+            <div class="card-body">
+                {% for a in actividades %}
+                <div class="border-bottom pb-2 mb-2">
+                    <strong>{{ a.get_tipo_display }}</strong>
+                    {% if a.completada %}<span class="badge bg-success ms-2">Completada</span>{% else %}<span class="badge bg-warning ms-2">Pendiente</span>{% endif %}
+                    <br>
+                    <small class="text-muted">{{ a.fecha_programada|date:"d/m/Y H:i" }}</small>
+                    <p class="mb-0 small">{{ a.descripcion|truncatechars:100 }}</p>
+                </div>
+                {% empty %}
+                <p class="text-muted small">Sin actividades programadas</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel lateral -->
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Acciones</h6>
+                <a href="{% url 'admision:persona_update' persona.pk %}" class="btn btn-warning w-100 mb-2">
+                    <i class="bi bi-pencil me-1"></i>Editar
+                </a>
+                <a href="{% url 'admision:comunicacion_create' %}?persona={{ persona.pk }}" class="btn btn-info w-100 mb-2">
+                    <i class="bi bi-telephone me-1"></i>Nueva Comunicación
+                </a>
+                <a href="{% url 'admision:actividad_create' %}?persona={{ persona.pk }}" class="btn btn-success w-100 mb-2">
+                    <i class="bi bi-calendar-plus me-1"></i>Nueva Actividad
+                </a>
+                <a href="{% url 'admision:postulacion_create' %}?persona={{ persona.pk }}" class="btn btn-primary w-100">
+                    <i class="bi bi-file-earmark-plus me-1"></i>Nueva Postulación
+                </a>
+            </div>
+        </div>
+
+        <!-- Responsable asignado -->
+        {% if persona.responsable %}
+        <div class="card shadow-sm">
+            <div class="card-header bg-secondary text-white">
+                <h6 class="mb-0"><i class="bi bi-person-badge me-2"></i>Responsable Asignado</h6>
+            </div>
+            <div class="card-body">
+                <p class="mb-1"><strong>{{ persona.responsable.get_full_name }}</strong></p>
+                <p class="mb-0 small text-muted">{{ persona.responsable.email }}</p>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

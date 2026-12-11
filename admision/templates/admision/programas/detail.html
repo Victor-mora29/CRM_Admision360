@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card shadow-sm mb-4"><div class="card-header bg-primary text-white"><h3>{{ programa.nombre }}</h3></div>
+<div class="card-body"><p>{{ programa.descripcion }}</p>
+<div class="row"><div class="col-md-3"><strong>Código:</strong> {{ programa.codigo }}</div>
+<div class="col-md-3"><strong>Duración:</strong> {{ programa.duracion }}</div>
+<div class="col-md-3"><strong>Matrícula:</strong> S/ {{ programa.costo_matricula }}</div>
+<div class="col-md-3"><strong>Pensión:</strong> S/ {{ programa.costo_pension }}</div></div></div></div>
+<div class="card shadow-sm"><div class="card-header"><h5>Vacantes por Convocatoria</h5></div>
+<table class="table mb-0"><thead><tr><th>Convocatoria</th><th>Vacantes</th><th>Ocupadas</th><th>%</th></tr></thead>
+<tbody>{% for v in vacantes %}<tr><td>{{ v.convocatoria.nombre }}</td><td>{{ v.cantidad_vacantes }}</td><td>{{ v.vacantes_ocupadas }}</td><td>{{ v.porcentaje_ocupacion|floatformat:1 }}%</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2><i class="bi bi-folder text-primary me-2"></i>Documentos de Postulantes</h2>
+<div class="card shadow-sm"><table class="table table-hover mb-0">
+<thead class="table-dark"><tr><th>Postulación</th><th>Postulante</th><th>Tipo</th><th>Estado</th><th>Revisor</th><th>Acciones</th></tr></thead>
+<tbody>{% for d in documentos %}<tr><td>{{ d.postulacion.codigo_postulacion }}</td><td>{{ d.postulacion.persona.nombre_completo }}</td>
+<td>{{ d.tipo_documento.nombre }}</td><td><span class="badge bg-info">{{ d.get_estado_revision_display }}</span></td>
+<td>{{ d.usuario_revisor.username|default:"-" }}</td>
+<td><a href="{% url 'admision:documento_revision' d.pk %}" class="btn btn-sm btn-warning">Revisar</a></td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Eliminar Programa | CRM Admisión 360{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-danger">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Confirmar Eliminación</h4>
+            </div>
+            <div class="card-body">
+                <p class="mb-3">¿Estás seguro que deseas eliminar el siguiente programa?</p>
+                <div class="alert alert-warning">
+                    <strong>{{ object.codigo }}</strong> - {{ object.nombre }}
+                </div>
+                <p class="text-danger small">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Esta acción no se puede deshacer. Todos los registros asociados también serán eliminados.
+                </p>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash me-1"></i>Sí, Eliminar
+                        </button>
+                        <a href="{% url 'admision:programa_list' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-1"></i>Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
